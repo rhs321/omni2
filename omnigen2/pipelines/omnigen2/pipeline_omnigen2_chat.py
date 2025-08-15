@@ -671,7 +671,7 @@ class OmniGen2ChatPipeline(DiffusionPipeline):
         # input_images = self.preprocess_images(input_images, max_input_image_size)
         prompt = self._apply_chat_template(prompt, input_images)
         generated_text = self.generate_text(prompt, input_images)[0]
-
+        print(generated_text)
         images = None
         if generated_text.startswith("<|img|>"):
             #TODO: reuse the hidden state when generate text instead of re-generating

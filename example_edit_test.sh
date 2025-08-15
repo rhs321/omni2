@@ -2,7 +2,7 @@
 SHELL_FOLDER=$(cd "$(dirname "$0")";pwd)
 cd $SHELL_FOLDER
 
-model_path="OmniGen2/OmniGen2"
+model_path="/liymai24/hf_cache/hub/models--OmniGen2--OmniGen2/snapshots/72b7402a1ff562d16409f60d4f3bdf0e13279b5e/"
 python inference.py \
 --model_path $model_path \
 --num_inference_step 30 \
@@ -16,7 +16,7 @@ python inference.py \
 --scheduler dpmsolver++
 
 
-model_path="OmniGen2/OmniGen2"
+model_path="/liymai24/hf_cache/hub/models--OmniGen2--OmniGen2/snapshots/72b7402a1ff562d16409f60d4f3bdf0e13279b5e/"
 python inference.py \
 --model_path $model_path \
 --num_inference_step 50 \

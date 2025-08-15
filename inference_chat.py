@@ -16,7 +16,7 @@ from diffusers.hooks import apply_group_offloading
 
 from omnigen2.pipelines.omnigen2.pipeline_omnigen2_chat import OmniGen2ChatPipeline
 from omnigen2.models.transformers.transformer_omnigen2 import OmniGen2Transformer2DModel
-
+import gc
 
 def parse_args() -> argparse.Namespace:
     """Parse command line arguments."""
@@ -142,20 +142,21 @@ def load_pipeline(args: argparse.Namespace, accelerator: Accelerator, weight_dty
         torch_dtype=weight_dtype,
         trust_remote_code=True,
     )
+
     pipeline.transformer = OmniGen2Transformer2DModel.from_pretrained(
         args.model_path,
         subfolder="transformer",
         torch_dtype=weight_dtype,
     )
-    if args.scheduler == "dpmsolver":
-        from omnigen2.schedulers.scheduling_dpmsolver_multistep import DPMSolverMultistepScheduler
-        scheduler = DPMSolverMultistepScheduler(
-            algorithm_type="dpmsolver++",
-            solver_type="midpoint",
-            solver_order=2,
-            prediction_type="flow_prediction",
-        )
-        pipeline.scheduler = scheduler
+    # if args.scheduler == "dpmsolver":
+    #     from omnigen2.schedulers.scheduling_dpmsolver_multistep import DPMSolverMultistepScheduler
+    #     scheduler = DPMSolverMultistepScheduler(
+    #         algorithm_type="dpmsolver++",
+    #         solver_type="midpoint",
+    #         solver_order=2,
+    #         prediction_type="flow_prediction",
+    #     )
+    #     pipeline.scheduler = scheduler
         
     if args.enable_sequential_cpu_offload:
         pipeline.enable_sequential_cpu_offload()
@@ -253,7 +254,12 @@ def main(args: argparse.Namespace, root_dir: str) -> None:
         output_image.save(args.output_image_path)
         print(f"Image saved to {args.output_image_path}")
 
-    print(f"Text: {results.text}")
+    #print(f"Text: {results.text}")
+
+    del pipeline
+    del accelerator
+    torch.cuda.empty_cache()
+    gc.collect()
 
 if __name__ == "__main__":
     root_dir = os.path.abspath(os.path.join(__file__, os.path.pardir))

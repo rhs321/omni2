@@ -233,3 +233,6 @@ outputs_gradio/*
 test.py
 data_configs/test
 scripts/test
+experiments/
+wandb/
+flash_attn-2.7.3+cu11torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl

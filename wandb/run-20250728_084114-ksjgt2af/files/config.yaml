@@ -1,0 +1,83 @@
+_wandb:
+    value:
+        cli_version: 0.21.0
+        e:
+            fr6rxi67g4kwi1bn1b74yeuvghf14rtr:
+                args:
+                    - --config
+                    - options/ft.yml
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 64
+                cpu_count_logical: 128
+                cudaVersion: "11.7"
+                disk:
+                    /:
+                        total: "321965260800"
+                        used: "319007186944"
+                email: 956116839@qq.com
+                executable: /root/miniconda3/envs/omnigen2/bin/python3.11
+                git:
+                    commit: 0f72fa92564d9f8ba76f53fcc3c05aca2372458f
+                    remote: https://github.com/VectorSpaceLab/OmniGen2.git
+                gpu: NVIDIA A100-SXM4-40GB
+                gpu_count: 4
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "42949672960"
+                      name: NVIDIA A100-SXM4-40GB
+                      uuid: GPU-73117c6b-2d86-48c3-08a7-230739222847
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "42949672960"
+                      name: NVIDIA A100-SXM4-40GB
+                      uuid: GPU-af3e1488-84d6-bf59-3413-813e7db8e2a7
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "42949672960"
+                      name: NVIDIA A100-SXM4-40GB
+                      uuid: GPU-1e896889-d472-2449-510f-9b9df37c39f5
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "42949672960"
+                      name: NVIDIA A100-SXM4-40GB
+                      uuid: GPU-f2d9faef-719a-2daf-1229-3bd2c763eb07
+                host: 8ot19970k0q27-0
+                memory:
+                    total: "540500545536"
+                os: Linux-3.10.0-1127.el7.x86_64-x86_64-with-glibc2.27
+                program: /liymai24/OmniGen2/OmniGen2/train.py
+                python: CPython 3.11.13
+                root: /liymai24/OmniGen2/OmniGen2
+                startedAt: "2025-07-28T08:41:14.673806Z"
+                writerId: fr6rxi67g4kwi1bn1b74yeuvghf14rtr
+        m: []
+        python_version: 3.11.13
+        t:
+            "1":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 51
+                - 71
+                - 83
+                - 98
+            "2":
+                - 1
+                - 11
+                - 41
+                - 49
+                - 51
+                - 71
+                - 83
+                - 98
+            "3":
+                - 2
+                - 13
+            "4": 3.11.13
+            "5": 0.21.0
+            "6": 4.51.3
+            "12": 0.21.0
+            "13": linux-x86_64

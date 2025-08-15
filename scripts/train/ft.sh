@@ -4,7 +4,7 @@ cd $(dirname $SHELL_FOLDER)
 cd ../
 
 source "$(dirname $(which conda))/../etc/profile.d/conda.sh"
-conda activate py3.11+pytorch2.6+cu124
+conda activate omnigen2
 
 debug=false
 RANK=0
@@ -43,7 +43,7 @@ echo "MASTER_ADDR: $MASTER_ADDR"
 echo "MASTER_PORT: $MASTER_PORT"
 echo "WORLD_SIZE: $WORLD_SIZE"
 
-num_processes=$(($WORLD_SIZE * 8))
+num_processes=$(($WORLD_SIZE * 4))
 
 echo "num_processes: $num_processes"
 
